@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Car Management System</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f8; }
+    .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+    h1 { text-align: center; margin-bottom: 30px; }
+    button { margin: 10px; padding: 12px 20px; border: none; border-radius: 6px; background: #007bff; color: white; font-size: 16px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .hidden { display: none; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+    .success { color: green; font-weight: bold; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Car Management System</h1>
+    
+    <!-- Home Buttons -->
+    <div id="home">
+      <button onclick="loadCategory('issues')">Issues & Fixes</button>
+      <button onclick="loadCategory('insurance')">Insurance</button>
+      <button onclick="loadCategory('accessories')">Accessories</button>
+      <button onclick="loadCategory('finance')">Finance</button>
+    </div>
+    
+    <!-- Category View -->
+    <div id="categoryView" class="hidden">
+      <button onclick="goHome()">⬅ Back</button>
+      <h2 id="categoryTitle"></h2>
+      <button onclick="showForm()">➕ Add New</button>
+      <div id="dataList"></div>
+    </div>
+    
+    <!-- Add New Form -->
+    <div id="formView" class="hidden">
+      <button onclick="cancelForm()">⬅ Back</button>
+      <h2 id="formTitle"></h2>
+      <form id="entryForm">
+        <div id="formFields"></div>
+        <button type="submit">Submit</button>
+      </form>
+      <p id="successMsg" class="success hidden">✅ Successfully Added!</p>
+    </div>
+  </div>
+
+  <script>
+    // Google Sheet Data Links
+    const sheetLinks = {
+      issues: "https://script.google.com/macros/s/AKfycbyGYct2OTWqvJMwnEx2a7Anx5nMx5otsjF5oVkq8N2M78V70OR_h0MzbWqS-2IGx2lcQg/exec",
+      insurance: "https://script.google.com/macros/s/AKfycbxt33ouwWyA8Fi7-di9CSgLWyODkRR9RGKfAM7Avz0WtgZo5kxTdVKFu4m6_LYZAeXi7g/exec",
+      accessories: "https://script.google.com/macros/s/AKfycbwbqWNSPmI0Fws87XbF9RJPKk9wh4QIlNxtet7bE-GdLhbGWrEzs5I4qk3Lvy3Qjusw/exec",
+      finance: "https://script.google.com/macros/s/AKfycbzWau7-z6O4H_T-ubG2MfP7Au4r2jzc17U-uv0Mzgziur31mkkWF7WZlv9I84x9RmfW7w/exec"
+    };
+
+    // Google Form Entry Links
+    const formConfigs = {
+      issues: {
+        title: "Add Issue & Fix",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSerqqYw5HdBfe56X0YBCWuAVqX_jwkzFQ1UIKZDhixkTtTvrQ/formResponse",
+        fields: [
+          { label: "Name", name: "entry.1603026160" },
+          { label: "Contact No", name: "entry.391187683" },
+          { label: "Issue", name: "entry.939800443" },
+          { label: "Fix", name: "entry.1468249356" }
+        ]
+      },
+      // TODO: Add insurance, accessories, finance configs (same structure)
+    };
+
+    let currentCategory = "";
+
+    function loadCategory(cat) {
+      currentCategory = cat;
+      document.getElementById("home").classList.add("hidden");
+      document.getElementById("categoryView").classList.remove("hidden");
+      document.getElementById("categoryTitle").innerText = cat.toUpperCase();
+
+      fetch(sheetLinks[cat])
+        .then(res => res.json())
+        .then(data => {
+          let html = "<table><tr>";
+          Object.keys(data[0]).forEach(h => html += `<th>${h}</th>`);
+          html += "</tr>";
+          data.forEach(row => {
+            html += "<tr>";
+            Object.values(row).forEach(v => html += `<td>${v}</td>`);
+            html += "</tr>";
+          });
+          html += "</table>";
+          document.getElementById("dataList").innerHTML = html;
+        });
+    }
+
+    function goHome() {
+      document.getElementById("categoryView").classList.add("hidden");
+      document.getElementById("home").classList.remove("hidden");
+    }
+
+    function showForm() {
+      document.getElementById("categoryView").classList.add("hidden");
+      document.getElementById("formView").classList.remove("hidden");
+      const cfg = formConfigs[currentCategory];
+      document.getElementById("formTitle").innerText = cfg.title;
+      let fieldsHtml = "";
+      cfg.fields.forEach(f => {
+        fieldsHtml += `<label>${f.label}</label><br><input name="${f.name}" required><br><br>`;
+      });
+      document.getElementById("formFields").innerHTML = fieldsHtml;
+      
+      const form = document.getElementById("entryForm");
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        fetch(cfg.url, { method: "POST", body: formData, mode: "no-cors" })
+          .then(() => {
+            document.getElementById("successMsg").classList.remove("hidden");
+            setTimeout(() => {
+              document.getElementById("successMsg").classList.add("hidden");
+              cancelForm();
+              loadCategory(currentCategory);
+            }, 2000);
+          });
+      };
+    }
+
+    function cancelForm() {
+      document.getElementById("formView").classList.add("hidden");
+      document.getElementById("categoryView").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
