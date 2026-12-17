@@ -1,136 +1,134 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
-  <meta charset="UTF-8">
-  <title>Car Management System</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f8; }
-    .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
-    h1 { text-align: center; margin-bottom: 30px; }
-    button { margin: 10px; padding: 12px 20px; border: none; border-radius: 6px; background: #007bff; color: white; font-size: 16px; cursor: pointer; }
-    button:hover { background: #0056b3; }
-    .hidden { display: none; }
-    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-    th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
-    .success { color: green; font-weight: bold; margin-top: 20px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nest Label Studio | School Book Labels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14243a;--blue:#2563eb;--cyan:#06b6d4;--ink:#172033;--muted:#64748b;--line:#dbe3ee;--paper:#fff;--bg:#f2f5fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Sinhala",sans-serif}
+header{background:linear-gradient(120deg,#10243d,#174a70 65%,#087e91);color:white;padding:24px clamp(16px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border:2px solid #8ee8f2;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:22px;color:#8ee8f2}.brand h1{margin:0;font-size:22px;letter-spacing:.4px}.brand p{margin:4px 0 0;color:#c9e5f0;font-size:12px}.tag{font-size:12px;color:#d7f7ff;border:1px solid #5eb6c9;border-radius:99px;padding:8px 12px}
+main{max-width:1440px;margin:24px auto;padding:0 18px 40px;display:grid;grid-template-columns:minmax(300px,390px) 1fr;gap:22px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #1b36550b;overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line)}.panel-head h2{margin:0;font-size:17px}.panel-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.form-body{padding:18px 20px}.field{margin-bottom:15px}.field label,.subhead{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.hint{font-size:11px;color:var(--muted);font-weight:400}
+input,select{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;background:white;font:inherit;font-size:13px;color:#172033;outline:none}input:focus,select:focus{border-color:#3b82f6;box-shadow:0 0 0 3px #3b82f61a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.subject-row{display:grid;grid-template-columns:1fr 38px;gap:7px;margin-bottom:8px}.remove{border:1px solid #fecaca;background:#fff1f2;color:#be123c;border-radius:8px;font-size:18px;cursor:pointer}.btn{border:0;border-radius:9px;padding:11px 14px;font-weight:700;font-size:13px;cursor:pointer}.add{width:100%;background:#eff6ff;color:#1d4ed8;border:1px dashed #93c5fd}.primary{background:var(--blue);color:white}.dark{background:var(--navy);color:white}.light{background:#eef2f7;color:#334155}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.actions .btn{flex:1}.order-list{display:grid;gap:6px}.order-item{display:grid;grid-template-columns:22px 1fr 34px 34px;align-items:center;gap:6px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:6px 6px 6px 10px;font-size:13px}.order-item .pos{font-weight:800;color:#64748b}.order-btn{border:1px solid #cbd5e1;background:white;border-radius:7px;height:30px;font-size:15px;cursor:pointer;color:#1e293b}.order-btn:disabled{opacity:.35;cursor:default}.order-btn:focus-visible{outline:2px solid var(--blue);outline-offset:1px}.note{font-size:11px;line-height:1.6;color:#64748b;background:#f8fafc;padding:10px;border-radius:9px;margin-top:13px}
+.preview-panel{min-width:0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 18px;border-bottom:1px solid var(--line)}.toolbar strong{font-size:14px}.stats{font-size:12px;color:#475569}.paper-wrap{padding:20px;overflow:auto;background:#e9eef5;min-height:600px}.paper{width:210mm;min-height:297mm;background:white;margin:0 auto;box-shadow:0 4px 22px #1e293b22;padding:var(--mt) var(--mr) var(--mb) var(--ml);display:grid;grid-template-columns:repeat(var(--cols),var(--lw));grid-auto-rows:var(--lh);gap:var(--gy) var(--gx);align-content:start;justify-content:start;box-sizing:border-box}
+.label{border:1px solid #aab5c4;border-radius:2mm;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2mm 2.5mm;color:#111827;line-height:1.2;break-inside:avoid}
+.label::before{content:"";position:absolute;inset:1mm;border:.25mm solid #dbe4ee;border-radius:1.2mm;pointer-events:none}
+.label .student{font-size:var(--name-size);font-weight:800;max-width:100%;overflow-wrap:anywhere;margin-bottom:1mm}
+.label .grade{font-size:var(--grade-size);font-weight:700;margin-bottom:1mm}
+.label .school{font-size:var(--school-size);font-weight:600;margin-bottom:1mm;overflow-wrap:anywhere}
+.label .subject{font-size:var(--subject-size);font-weight:700;overflow-wrap:anywhere}
+.label .brandline{position:absolute;bottom:1.4mm;right:2mm;font:6pt Arial,sans-serif;color:#94a3b8;letter-spacing:.3px}
+.label.no-brand .brandline{display:none}
+.sheet-page{width:210mm;min-height:297mm;background:white;margin:0 auto 18px;box-shadow:0 4px 22px #1e293b22;padding:var(--mt) var(--mr) var(--mb) var(--ml);display:grid;grid-template-columns:repeat(var(--cols),var(--lw));grid-auto-rows:var(--lh);gap:var(--gy) var(--gx);align-content:start;justify-content:start;box-sizing:border-box}.empty{color:#64748b;text-align:center;padding:55px 20px}.footer{font-size:11px;color:#64748b;text-align:center;padding:12px}
+@page{size:A4 portrait;margin:0}
+@media print{
+ body{background:white}.no-print,header,main .panel:first-child,.toolbar,.footer{display:none!important}
+ main{display:block;margin:0;padding:0;max-width:none}.preview-panel{border:0;box-shadow:none}.paper-wrap{padding:0;background:white;overflow:visible;min-height:0}.paper{margin:0;box-shadow:none;width:210mm;height:297mm;min-height:297mm;page-break-after:always;break-after:page}.paper:last-child{page-break-after:auto;break-after:auto}
+ .sheet-page{margin:0;box-shadow:none;width:210mm;height:297mm;page-break-after:always;break-after:page}.sheet-page:last-child{page-break-after:auto;break-after:auto}\n .label{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+@media(max-width:900px){main{grid-template-columns:1fr}.paper-wrap{padding:10px}.paper{transform-origin:top left}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>Car Management System</h1>
-    
-    <!-- Home Buttons -->
-    <div id="home">
-      <button onclick="loadCategory('issues')">Issues & Fixes</button>
-      <button onclick="loadCategory('insurance')">Insurance</button>
-      <button onclick="loadCategory('accessories')">Accessories</button>
-      <button onclick="loadCategory('finance')">Finance</button>
-    </div>
-    
-    <!-- Category View -->
-    <div id="categoryView" class="hidden">
-      <button onclick="goHome()">⬅ Back</button>
-      <h2 id="categoryTitle"></h2>
-      <button onclick="showForm()">➕ Add New</button>
-      <div id="dataList"></div>
-    </div>
-    
-    <!-- Add New Form -->
-    <div id="formView" class="hidden">
-      <button onclick="cancelForm()">⬅ Back</button>
-      <h2 id="formTitle"></h2>
-      <form id="entryForm">
-        <div id="formFields"></div>
-        <button type="submit">Submit</button>
-      </form>
-      <p id="successMsg" class="success hidden">✅ Successfully Added!</p>
-    </div>
+<header>
+ <div class="brand"><div class="logo">N</div><div><h1>NEST LABEL STUDIO</h1><p>School Book Label Designer · Nest Communication</p></div></div>
+ <div class="tag">DESIGNED FOR SRI LANKAN SCHOOLS</div>
+</header>
+<main>
+ <section class="panel no-print">
+  <div class="panel-head"><h2>ලේබල් විස්තර ඇතුළත් කරන්න</h2><p>Enter details and preview your A4 label sheet.</p></div>
+  <div class="form-body">
+   <div class="field"><label>ලේබලයේ ප්‍රමාණය (මි.මී.) <span class="hint">Width × Height</span></label><div class="two"><input id="width" type="number" min="10" max="200" step="0.5" value="65" aria-label="Label width in mm"><input id="height" type="number" min="10" max="200" step="0.5" value="35" aria-label="Label height in mm"></div></div>
+   <div class="field"><label>නම / Student Name</label><div class="two"><input id="nameSi" placeholder="සිංහල නම"><input id="nameEn" placeholder="English name"></div></div>
+   <div class="field"><label>ශ්‍රේණිය / Grade</label><div class="two"><input id="gradeSi" placeholder="ශ්‍රේණිය"><input id="gradeEn" placeholder="Grade"></div></div>
+   <div class="field"><label>පාසල / School</label><div class="two"><input id="schoolSi" placeholder="පාසලේ නම"><input id="schoolEn" placeholder="School name"></div></div>
+   <div class="field"><label>විෂයන් / Subjects</label><div id="subjects"></div><button class="btn add" id="addSubject" type="button">＋ තවත් විෂයක් එක් කරන්න</button></div>
+   <div class="field"><label>ලේබලයේ පිළිවෙළ / Label order</label><div class="hint">↑ ↓ බොත්තම් මගින් ලේබලයේ විස්තර පෙළගැසෙන පිළිවෙළ වෙනස් කරන්න.</div><div id="orderList" class="order-list"></div></div>
+   <div class="field"><label>සිංහල අකුරු වර්ගය / Sinhala Font</label><select id="font"><option value="'Noto Sans Sinhala',sans-serif">Noto Sans Sinhala</option><option value="'Noto Serif Sinhala',serif">Noto Serif Sinhala</option><option value="'Abhaya Libre',serif">Abhaya Libre</option><option value="Iskoola Pota,'Noto Sans Sinhala',sans-serif">Iskoola Pota (if installed)</option></select></div>
+   <div class="field"><label>විෂය අනුව භාෂාව / Language per subject</label><div class="hint">එක් එක් විෂය පේළියේ භාෂාව තෝරන්න. English විෂයක් නම් එම ලේබලයේ නම, ශ්‍රේණිය සහ පාසල English විස්තරවලින් පෙන්වයි.</div></div>
+   <div class="field"><label>අකුරු ප්‍රමාණය / Font sizes (pt)</label><div class="two"><div><span class="hint">නම / Name</span><input id="nameSize" type="number" min="5" max="40" step="0.5" value="13"></div><div><span class="hint">ශ්‍රේණිය / Grade</span><input id="gradeSize" type="number" min="5" max="30" step="0.5" value="10"></div><div><span class="hint">පාසල / School</span><input id="schoolSize" type="number" min="5" max="30" step="0.5" value="8"></div><div><span class="hint">විෂය / Subject</span><input id="subjectSize" type="number" min="5" max="30" step="0.5" value="10"></div></div></div>
+   <div class="field"><label>ලේබල් සැකසුම්</label><div class="two"><div><span class="hint">Horizontal gap (mm)</span><input id="gapX" type="number" value="2" min="0" max="20" step=".5"></div><div><span class="hint">Vertical gap (mm)</span><input id="gapY" type="number" value="2" min="0" max="20" step=".5"></div></div></div>
+   <div class="field"><label>A4 පිටුවේ දාර (mm)</label><div class="two"><div><span class="hint">Left / Right</span><input id="marginX" type="number" value="7" min="0" max="30" step=".5"></div><div><span class="hint">Top / Bottom</span><input id="marginY" type="number" value="7" min="0" max="30" step=".5"></div></div></div>
+   <div class="field"><label>අමතර විකල්ප</label><div class="two"><label style="font-weight:500"><input id="brand" type="checkbox" checked style="width:auto;vertical-align:middle"> Nest footer</label><label style="font-weight:500"><input id="border" type="checkbox" checked style="width:auto;vertical-align:middle"> Border</label></div></div>
+   <div class="actions"><button class="btn primary" id="refresh" type="button">Preview යාවත්කාලීන කරන්න</button><button class="btn light" id="reset" type="button">Reset</button></div>
+   <div class="actions"><button class="btn dark" id="pdf" type="button">⬇ PDF / Print</button></div>
+   <div class="note">PDF ලබාගැනීමට <b>PDF / Print</b> ඔබා Print window එකේ Destination ලෙස <b>Save as PDF</b> තෝරන්න. A4 · Portrait · Scale 100% · Margins None ලෙස තබන්න. සිංහල අකුරු නිවැරදිව පෙන්වීමට අන්තර්ජාල සම්බන්ධතාවය අවශ්‍ය විය හැක.</div>
   </div>
-
-  <script>
-    // Google Sheet Data Links
-    const sheetLinks = {
-      issues: "https://script.google.com/macros/s/AKfycbyGYct2OTWqvJMwnEx2a7Anx5nMx5otsjF5oVkq8N2M78V70OR_h0MzbWqS-2IGx2lcQg/exec",
-      insurance: "https://script.google.com/macros/s/AKfycbxt33ouwWyA8Fi7-di9CSgLWyODkRR9RGKfAM7Avz0WtgZo5kxTdVKFu4m6_LYZAeXi7g/exec",
-      accessories: "https://script.google.com/macros/s/AKfycbwbqWNSPmI0Fws87XbF9RJPKk9wh4QIlNxtet7bE-GdLhbGWrEzs5I4qk3Lvy3Qjusw/exec",
-      finance: "https://script.google.com/macros/s/AKfycbzWau7-z6O4H_T-ubG2MfP7Au4r2jzc17U-uv0Mzgziur31mkkWF7WZlv9I84x9RmfW7w/exec"
-    };
-
-    // Google Form Entry Links
-    const formConfigs = {
-      issues: {
-        title: "Add Issue & Fix",
-        url: "https://docs.google.com/forms/d/e/1FAIpQLSerqqYw5HdBfe56X0YBCWuAVqX_jwkzFQ1UIKZDhixkTtTvrQ/formResponse",
-        fields: [
-          { label: "Name", name: "entry.1603026160" },
-          { label: "Contact No", name: "entry.391187683" },
-          { label: "Issue", name: "entry.939800443" },
-          { label: "Fix", name: "entry.1468249356" }
-        ]
-      },
-      // TODO: Add insurance, accessories, finance configs (same structure)
-    };
-
-    let currentCategory = "";
-
-    function loadCategory(cat) {
-      currentCategory = cat;
-      document.getElementById("home").classList.add("hidden");
-      document.getElementById("categoryView").classList.remove("hidden");
-      document.getElementById("categoryTitle").innerText = cat.toUpperCase();
-
-      fetch(sheetLinks[cat])
-        .then(res => res.json())
-        .then(data => {
-          let html = "<table><tr>";
-          Object.keys(data[0]).forEach(h => html += `<th>${h}</th>`);
-          html += "</tr>";
-          data.forEach(row => {
-            html += "<tr>";
-            Object.values(row).forEach(v => html += `<td>${v}</td>`);
-            html += "</tr>";
-          });
-          html += "</table>";
-          document.getElementById("dataList").innerHTML = html;
-        });
-    }
-
-    function goHome() {
-      document.getElementById("categoryView").classList.add("hidden");
-      document.getElementById("home").classList.remove("hidden");
-    }
-
-    function showForm() {
-      document.getElementById("categoryView").classList.add("hidden");
-      document.getElementById("formView").classList.remove("hidden");
-      const cfg = formConfigs[currentCategory];
-      document.getElementById("formTitle").innerText = cfg.title;
-      let fieldsHtml = "";
-      cfg.fields.forEach(f => {
-        fieldsHtml += `<label>${f.label}</label><br><input name="${f.name}" required><br><br>`;
-      });
-      document.getElementById("formFields").innerHTML = fieldsHtml;
-      
-      const form = document.getElementById("entryForm");
-      form.onsubmit = (e) => {
-        e.preventDefault();
-        const formData = new FormData(form);
-        fetch(cfg.url, { method: "POST", body: formData, mode: "no-cors" })
-          .then(() => {
-            document.getElementById("successMsg").classList.remove("hidden");
-            setTimeout(() => {
-              document.getElementById("successMsg").classList.add("hidden");
-              cancelForm();
-              loadCategory(currentCategory);
-            }, 2000);
-          });
-      };
-    }
-
-    function cancelForm() {
-      document.getElementById("formView").classList.add("hidden");
-      document.getElementById("categoryView").classList.remove("hidden");
-    }
-  </script>
+ </section>
+ <section class="panel preview-panel">
+  <div class="toolbar no-print"><strong>A4 Sheet Preview</strong><span class="stats" id="stats">Calculating…</span></div>
+  <div class="paper-wrap"><div id="paper" class="paper"></div></div>
+  <div class="footer no-print">Nest Communication · Katulanda · Your Premier Printing Solutions Partner</div>
+ </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['width','height','nameSi','nameEn','gradeSi','gradeEn','schoolSi','schoolEn','font','nameSize','gradeSize','schoolSize','subjectSize','gapX','gapY','marginX','marginY','brand','border'];
+const DEFAULT_ORDER=['student','grade','subject','school'];
+const ORDER_NAMES={student:'සිසුවාගේ නම',grade:'ශ්‍රේණිය',subject:'විෂය',school:'පාසල'};
+let order=[...DEFAULT_ORDER];
+function renderOrder(){
+ const list=$('orderList');list.innerHTML='';
+ order.forEach((key,i)=>{
+  const item=document.createElement('div');item.className='order-item';
+  const pos=document.createElement('span');pos.className='pos';pos.textContent=i+1;
+  const name=document.createElement('span');name.textContent=ORDER_NAMES[key];
+  const mk=(txt,dir,title)=>{const b=document.createElement('button');b.type='button';b.className='order-btn';b.textContent=txt;b.title=title;b.setAttribute('aria-label',ORDER_NAMES[key]+' '+title);b.disabled=dir<0?i===0:i===order.length-1;b.onclick=()=>moveField(i,dir);return b};
+  item.append(pos,name,mk('↑',-1,'ඉහළට'),mk('↓',1,'පහළට'));list.append(item);
+ });
+}
+function moveField(i,dir){const j=i+dir;if(j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];renderOrder();render();const btn=$('orderList').children[j]?.querySelectorAll('.order-btn')[dir<0?0:1];if(btn&&!btn.disabled)btn.focus()}
+function addSubject(value='',lang='si'){
+ const row=document.createElement('div');row.className='subject-row';
+ const wrap=document.createElement('div');wrap.className='two';
+ const input=document.createElement('input');input.className='subject-input';input.placeholder='විෂය / Subject';input.value=value;
+ const select=document.createElement('select');select.className='subject-lang';select.innerHTML='<option value="si">සිංහල</option><option value="en">English</option>';select.value=lang;
+ wrap.append(input,select);
+ const remove=document.createElement('button');remove.className='remove';remove.type='button';remove.textContent='×';remove.title='Remove subject';remove.onclick=()=>{row.remove();render()};
+ row.append(wrap,remove);$('subjects').append(row);input.addEventListener('input',render);select.addEventListener('change',render);
+}
+function val(id){return $(id).value}
+function num(id,def){const n=parseFloat(val(id));return Number.isFinite(n)?n:def}
+function render(){
+ const w=Math.max(10,num('width',65)),h=Math.max(10,num('height',35)),gx=Math.max(0,num('gapX',2)),gy=Math.max(0,num('gapY',2)),mx=Math.max(0,num('marginX',7)),my=Math.max(0,num('marginY',7));
+ const usableW=210-2*mx,usableH=297-2*my;
+ const cols=Math.max(0,Math.floor((usableW+gx)/(w+gx))),rows=Math.max(0,Math.floor((usableH+gy)/(h+gy))),capacity=cols*rows;
+ const subjects=[...document.querySelectorAll('.subject-row')].map(r=>({text:r.querySelector('.subject-input').value.trim(),lang:r.querySelector('.subject-lang').value})).filter(s=>s.text);
+ const paper=$('paper');paper.innerHTML='';
+ if(!capacity){$('stats').textContent='Invalid label dimensions';paper.innerHTML='<div class="empty">මෙම ප්‍රමාණයට A4 පිටුවේ ලේබලයක්වත් ඇතුළත් කළ නොහැක. ප්‍රමාණය හෝ margins අඩු කරන්න.</div>';return}
+ const pages=Math.max(1,Math.ceil(subjects.length/capacity));
+ $('stats').textContent=`${cols} columns × ${rows} rows = ${capacity} labels per A4 · ${subjects.length} subjects = ${pages} page(s)`;
+ const font=val('font'),sizes={name:num('nameSize',13),grade:num('gradeSize',10),school:num('schoolSize',8),subject:num('subjectSize',10)};
+ const makeLabel=(subject)=>{
+  const label=document.createElement('div');label.className='label'+(!$('brand').checked?' no-brand':'');label.style.fontFamily=font;
+  if(!$('border').checked)label.style.border='0';
+  const english=subject.lang==='en';
+  const parts={student:[english?val('nameEn'):val('nameSi'),sizes.name],grade:[english?val('gradeEn'):val('gradeSi'),sizes.grade],school:[english?val('schoolEn'):val('schoolSi'),sizes.school],subject:[subject.text,sizes.subject]};
+  const data=order.map(k=>[k,...parts[k]]);
+  data.forEach(([cls,text,size])=>{if(!text)return;const el=document.createElement('div');el.className=cls;el.textContent=text;el.style.fontSize=size+'pt';label.append(el)});
+  if($('brand').checked){const b=document.createElement('div');b.className='brandline';b.textContent='NEST COMMUNICATION';label.append(b)}
+  return label;
+ };
+ if(!subjects.length){paper.innerHTML='<div class="empty">විෂයන් ඇතුළත් කළ විට එක් එක් විෂයට වෙනම ලේබලයක් මෙහි දිස්වේ.</div>';return}
+ for(let page=0;page<pages;page++){
+  const sheet=document.createElement('div');sheet.className='sheet-page';
+  sheet.style.setProperty('--lw',w+'mm');sheet.style.setProperty('--lh',h+'mm');sheet.style.setProperty('--gx',gx+'mm');sheet.style.setProperty('--gy',gy+'mm');sheet.style.setProperty('--cols',Math.max(cols,1));sheet.style.setProperty('--ml',mx+'mm');sheet.style.setProperty('--mr',mx+'mm');sheet.style.setProperty('--mt',my+'mm');sheet.style.setProperty('--mb',my+'mm');
+  subjects.slice(page*capacity,(page+1)*capacity).forEach(s=>sheet.append(makeLabel(s)));
+  paper.append(sheet);
+ }
+}
+$('addSubject').onclick=()=>{addSubject();render()};
+$('refresh').onclick=render;
+$('pdf').onclick=()=>{render();window.print()};
+$('reset').onclick=()=>{fields.forEach(id=>{const e=$(id);if(e.type==='checkbox')e.checked=id==='brand'||id==='border';else e.value=({width:65,height:35,nameSi:'',nameEn:'',gradeSi:'',gradeEn:'',schoolSi:'',schoolEn:'',font:"'Noto Sans Sinhala',sans-serif",nameSize:13,gradeSize:10,schoolSize:8,subjectSize:10,gapX:2,gapY:2,marginX:7,marginY:7})[id]??e.value});$('subjects').innerHTML='';addSubject();addSubject();order=[...DEFAULT_ORDER];renderOrder();render()};
+fields.forEach(id=>$(id).addEventListener('input',render));
+renderOrder();addSubject('ගණිතය','si');addSubject('සිංහල','si');addSubject('විද්‍යාව','si');render();
+</script>
 </body>
 </html>
